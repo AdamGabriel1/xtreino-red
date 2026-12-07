@@ -1,16 +1,4 @@
-export const teamLogos: Record<
-  string,
-  string
-> = {
+// Só times com arquivo em public/teams/. Para adicionar um logo, coloque o arquivo lá e uma linha aqui.
+export const teamLogos: Record<string, string> = {
   "UGD Threat": "/teams/ugd.jpg",
-
-  "RED": "/teams/red.png",
-
-  "RED Lango": "/teams/red.png",
-
-  "CMF": "/teams/cmf.png",
-
-  "LMF": "/teams/lmf.png",
-
-  "KOV": "/teams/kov.png",
 }
