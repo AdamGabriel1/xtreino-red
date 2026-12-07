@@ -17,7 +17,7 @@ export function TeamLogo({
 
   return (
     <Image
-      src={logo}
+      src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${logo}`}
       alt={team}
       width={size}
       height={size}

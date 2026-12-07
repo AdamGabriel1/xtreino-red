@@ -31,10 +31,16 @@ Os CSVs são lidos com **PapaParse** e transformados por funções em `src/lib/`
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # build de produção
-npm run start    # servidor de produção
+npm run build    # gera o site estático em out/
 npm run lint
 ```
+
+## 🚀 Publicação (GitHub Pages)
+
+O site é 100% estático. A cada push na `main`, o workflow `.github/workflows/deploy.yml` gera a pasta `out/` e publica no GitHub Pages.
+
+- Ativar uma vez: **Settings → Pages → Source: GitHub Actions**.
+- Atualizar resultados: editar os CSVs em `public/data/` e fazer commit na `main`.
 
 ## 📁 Estrutura resumida
 
