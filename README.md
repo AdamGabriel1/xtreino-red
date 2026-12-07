@@ -6,7 +6,9 @@ Site de acompanhamento do xtreino: classificação, ranking geral, times, jogado
 
 | Rota | Conteúdo |
 |---|---|
-| `/` | Página inicial |
+| `/` | Página inicial da Central, com as duas ligas |
+| `/[liga]` | Página da liga (a da Devils é a apresentação completa) |
+| `/scrims` | Scrims 4v4 do UGD (`public/data/ugd/scrims.json`) |
 | `/[liga]/classificacao` | Tabela de classificação |
 | `/[liga]/ranking-geral` | Ranking geral de jogadores |
 | `/[liga]/times/[team]` | Lista de times e detalhes de cada um |

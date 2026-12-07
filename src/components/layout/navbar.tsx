@@ -12,25 +12,28 @@ export function Navbar() {
 
   const pathname = usePathname()
   const params = useParams<{ liga?: LeagueId }>()
-  const liga = params.liga ?? "devils"
+  // Scrims só existem no UGD; fora das rotas de liga, o padrão é a Devils.
+  const liga = params.liga ?? (pathname.startsWith("/scrims") ? "ugd" : "devils")
 
   // Troca de liga: mantém a mesma seção (classificação, jogadores...).
   // Páginas de time/jogador podem não existir na outra liga: nelas volta para a classificação.
   const segments = pathname.split("/").filter(Boolean)
-  const section = params.liga && segments.length === 2 ? segments[1] : "classificacao"
+  const section = !params.liga ? "classificacao" : segments.length === 1 ? "" : segments.length === 2 ? segments[1] : "classificacao"
 
   const links = (
     <>
       <Link href="/">Home</Link>
+      <Link href={`/${liga}`}>Liga</Link>
       <Link href="/inscricoes">Inscrições</Link>
       <Link href={`/${liga}/classificacao`}>Classificação</Link>
       <Link href={`/${liga}/ranking-geral`}>Ranking Geral</Link>
       <Link href={`/${liga}/jogadores`}>Jogadores</Link>
+      {liga === "ugd" && <Link href="/scrims">Scrims</Link>}
       <span className="flex gap-2">
         {leagueIds.map((id) => (
           <Link
             key={id}
-            href={`/${id}/${section}`}
+            href={section ? `/${id}/${section}` : `/${id}`}
             aria-current={id === liga ? "page" : undefined}
             className={`px-2 py-1 rounded border text-xs font-bold ${
               id === liga ? "border-red-600 text-red-500" : "border-zinc-700 text-zinc-400"
