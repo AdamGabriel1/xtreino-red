@@ -2,8 +2,8 @@ import TeamPageClient from "./team-page-client"
 
 import { csvColumnValues } from "@/lib/static-params"
 
-export function generateStaticParams() {
-  return csvColumnValues(["jogadores.csv", "colocacoes.csv"], "Time").map((team) => ({ team }))
+export async function generateStaticParams({ params }: { params: { liga: string } }) {
+  return csvColumnValues(params.liga, ["jogadores.csv", "colocacoes.csv"], "Time").map((team) => ({ team }))
 }
 
 interface Props {

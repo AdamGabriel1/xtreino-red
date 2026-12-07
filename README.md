@@ -40,7 +40,7 @@ npm run lint
 O site é 100% estático. A cada push na `main`, o workflow `.github/workflows/deploy.yml` gera a pasta `out/` e publica no GitHub Pages.
 
 - Ativar uma vez: **Settings → Pages → Source: GitHub Actions**.
-- Atualizar resultados: editar os CSVs em `public/data/` e fazer commit na `main`.
+- Atualizar resultados: editar os CSVs da liga em `public/data/<liga>/` (`devils` ou `ugd`) e fazer commit na `main`. A pontuação de cada liga fica em `src/lib/points.ts`.
 
 ## 📁 Estrutura resumida
 
