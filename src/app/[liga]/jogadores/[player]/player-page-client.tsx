@@ -9,16 +9,21 @@ import {
 } from "react"
 
 import { loadCSV } from "@/lib/csv"
+import { useLeague } from "@/lib/use-league"
 
-import { TeamLogo } from "@/components/ui/team-logo"
+import { calculatePlayerStats } from "@/lib/player-stats"
+
+import { getPlayerBadges } from "@/lib/badges"
 
 interface Props {
-  teamName: string
+  playerName: string
 }
 
-export default function TeamPageClient({
-  teamName,
+export default function PlayerPageClient({
+  playerName,
 }: Props) {
+  const liga = useLeague()
+
   const [players, setPlayers] =
     useState<any[]>([])
 
@@ -31,23 +36,24 @@ export default function TeamPageClient({
   useEffect(() => {
     async function loadData() {
       const data = await loadCSV(
-        "/data/jogadores.csv"
+        `/data/${liga}/jogadores.csv`
       )
 
       setPlayers(data)
     }
 
     loadData()
-  }, [])
+  }, [liga])
 
-  // FILTRAR TIME
-  const teamPlayers =
+  // FILTRAR JOGADOR
+  const playerMatches =
     useMemo(() => {
       return players.filter(
         (player) =>
-          player.Time === teamName
+          player.Jogador ===
+          playerName
       )
-    }, [players, teamName])
+    }, [players, playerName])
 
   // MESES
   const availableMonths =
@@ -56,18 +62,19 @@ export default function TeamPageClient({
         "Todos",
 
         ...new Set(
-          teamPlayers.map(
+          playerMatches.map(
             (player) =>
               player.Mes
           )
         ),
       ]
-    }, [teamPlayers])
+    }, [playerMatches])
 
   // DIAS
   const availableDays = useMemo(() => {
+
     let filtered =
-      teamPlayers
+      playerMatches
 
     if (selectedMonth !== "Todos") {
       filtered = filtered.filter(
@@ -88,14 +95,14 @@ export default function TeamPageClient({
       ),
     ]
   }, [
-    teamPlayers,
+    playerMatches,
     selectedMonth,
   ])
 
   // FILTRADOS
-  const filteredPlayers =
+  const filteredMatches =
     useMemo(() => {
-      return teamPlayers.filter(
+      return playerMatches.filter(
         (player) => {
 
           const monthMatch =
@@ -121,64 +128,33 @@ export default function TeamPageClient({
         }
       )
     }, [
-      teamPlayers,
+      playerMatches,
       selectedMonth,
       selectedDay,
     ])
 
   // STATS
   const stats = useMemo(() => {
+    return calculatePlayerStats(
+      filteredMatches,
+      playerName
+    )
+  }, [
+    filteredMatches,
+    playerName,
+  ])
 
-    const uniquePlayers =
-      new Set(
-        filteredPlayers.map(
-          (player) =>
-            player.Jogador
-        )
-      ).size
-
-    const totalKills =
-      filteredPlayers.reduce(
-        (
-          acc,
-          player
-        ) =>
-          acc +
-          Number(
-            player.Q1_Kills ||
-              0
-          ) +
-          Number(
-            player.Q2_Kills ||
-              0
-          ) +
-          Number(
-            player.Q3_Kills ||
-              0
-          ),
-        0
-      )
-
-    const average =
-      uniquePlayers > 0
-        ? (
-            totalKills /
-            uniquePlayers
-          ).toFixed(1)
-        : "0.0"
-
-    return {
-      totalKills,
-      average,
-      uniquePlayers,
-    }
-  }, [filteredPlayers])
+  const latestMatch =
+    filteredMatches[
+      filteredMatches.length - 1
+    ]
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
 
+      {/* VOLTAR */}
       <Link
-        href="/classificacao"
+        href={`/${liga}/jogadores`}
         className="inline-flex mb-8 text-zinc-400 hover:text-white transition"
       >
         ← Voltar
@@ -189,34 +165,43 @@ export default function TeamPageClient({
 
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
 
-          <div className="flex items-center gap-6">
+          {/* INFO */}
+          <div>
 
-            <TeamLogo
-              team={teamName}
-              size={100}
-            />
+            <div className="inline-flex bg-red-600 px-4 py-2 rounded-xl font-bold mb-6">
+              JOGADOR
+            </div>
 
-            <div>
+            <h1 className="text-5xl md:text-6xl font-black break-words">
+              {playerName}
+            </h1>
 
-              <div className="inline-flex bg-red-600 px-4 py-2 rounded-xl font-bold mb-6">
-                EQUIPE
+            <div className="flex flex-wrap items-center gap-3 mt-5">
+
+              <div className="bg-zinc-900 border border-zinc-700 px-4 py-2 rounded-xl">
+                {
+                  stats.latestTeam
+                }
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-black break-words">
-                {teamName}
-              </h1>
-
-              <p className="text-zinc-400 mt-4">
-                Perfil oficial da
-                equipe
-              </p>
+              {latestMatch &&
+                getPlayerBadges(
+                  latestMatch
+                ).map((badge) => (
+                  <div
+                    key={badge}
+                    className="bg-zinc-900 border border-zinc-700 px-3 py-2 rounded-xl text-xl"
+                  >
+                    {badge}
+                  </div>
+                ))}
 
             </div>
 
           </div>
 
           {/* STATS */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
 
             <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
 
@@ -227,7 +212,7 @@ export default function TeamPageClient({
               </div>
 
               <p className="text-zinc-400 mt-2 text-sm">
-                KILLS
+                TOTAL KILLS
               </p>
 
             </div>
@@ -236,12 +221,40 @@ export default function TeamPageClient({
 
               <div className="text-4xl font-black text-red-500">
                 {
-                  stats.average
+                  stats.averageKills
                 }
               </div>
 
               <p className="text-zinc-400 mt-2 text-sm">
                 MÉDIA
+              </p>
+
+            </div>
+
+            <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
+
+              <div className="text-4xl font-black text-red-500">
+                {
+                  stats.bestMatch
+                }
+              </div>
+
+              <p className="text-zinc-400 mt-2 text-sm">
+                RECORD
+              </p>
+
+            </div>
+
+            <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
+
+              <div className="text-4xl font-black text-red-500">
+                {
+                  stats.mvpCount
+                }
+              </div>
+
+              <p className="text-zinc-400 mt-2 text-sm">
+                MVPs
               </p>
 
             </div>
@@ -312,8 +325,57 @@ export default function TeamPageClient({
 
       </div>
 
-      {/* TABELA */}
+      {/* QUEDAS */}
+      <div className="grid lg:grid-cols-3 gap-6 mb-10">
+
+        <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+
+          <p className="text-zinc-500">
+            Kills na Q1
+          </p>
+
+          <h2 className="text-5xl font-black mt-4">
+            {stats.totalQ1}
+          </h2>
+
+        </div>
+
+        <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+
+          <p className="text-zinc-500">
+            Kills na Q2
+          </p>
+
+          <h2 className="text-5xl font-black mt-4">
+            {stats.totalQ2}
+          </h2>
+
+        </div>
+
+        <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+
+          <p className="text-zinc-500">
+            Kills na Q3
+          </p>
+
+          <h2 className="text-5xl font-black mt-4">
+            {stats.totalQ3}
+          </h2>
+
+        </div>
+
+      </div>
+
+      {/* HISTÓRICO */}
       <div className="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden">
+
+        <div className="p-6 border-b border-zinc-800">
+
+          <h2 className="text-2xl font-black">
+            HISTÓRICO
+          </h2>
+
+        </div>
 
         <div className="overflow-x-auto">
 
@@ -324,7 +386,11 @@ export default function TeamPageClient({
               <tr className="border-b border-zinc-800">
 
                 <th className="text-left py-5 px-6">
-                  JOGADOR
+                  DATA
+                </th>
+
+                <th className="text-left">
+                  TIME
                 </th>
 
                 <th className="text-center">
@@ -349,72 +415,45 @@ export default function TeamPageClient({
 
             <tbody>
 
-              {filteredPlayers.map(
+              {stats.matches.map(
                 (
-                  player: any,
+                  match: any,
                   index
-                ) => {
+                ) => (
+                  <tr
+                    key={index}
+                    className="border-b border-zinc-800 hover:bg-zinc-800/30 transition"
+                  >
 
-                  const total =
-                    Number(
-                      player.Q1_Kills ||
-                        0
-                    ) +
-                    Number(
-                      player.Q2_Kills ||
-                        0
-                    ) +
-                    Number(
-                      player.Q3_Kills ||
-                        0
-                    )
+                    <td className="py-5 px-6">
+                      {match.Mes}{" "}
+                      {match.Dia}
+                    </td>
 
-                  return (
-                    <tr
-                      key={
-                        index
+                    <td className="font-bold">
+                      {match.Time}
+                    </td>
+
+                    <td className="text-center">
+                      {match.q1}
+                    </td>
+
+                    <td className="text-center">
+                      {match.q2}
+                    </td>
+
+                    <td className="text-center">
+                      {match.q3}
+                    </td>
+
+                    <td className="text-center text-red-500 font-black">
+                      {
+                        match.totalKills
                       }
-                      className="border-b border-zinc-800 hover:bg-zinc-800/30 transition"
-                    >
+                    </td>
 
-                      <td className="py-5 px-6 font-bold">
-
-                        <Link
-                          href={`/jogadores/${encodeURIComponent(player.Jogador)}`}
-                          className="hover:text-red-500 transition"
-                        >
-                          {
-                            player.Jogador
-                          }
-                        </Link>
-
-                      </td>
-
-                      <td className="text-center">
-                        {
-                          player.Q1_Kills
-                        }
-                      </td>
-
-                      <td className="text-center">
-                        {
-                          player.Q2_Kills
-                        }
-                      </td>
-
-                      <td className="text-center">
-                        {
-                          player.Q3_Kills
-                        }
-                      </td>
-
-                      <td className="text-center text-red-500 font-black">
-                        {total}
-                      </td>
-
-                    </tr>
-                  )
-                }
+                  </tr>
+                )
               )}
 
             </tbody>

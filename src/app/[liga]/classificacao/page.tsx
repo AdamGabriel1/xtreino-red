@@ -9,6 +9,7 @@ import {
 import Link from "next/link"
 
 import { loadCSV } from "@/lib/csv"
+import { useLeague } from "@/lib/use-league"
 
 import { calculateTeamRanking } from "@/lib/ranking"
 
@@ -24,6 +25,8 @@ import { StatsCards } from "@/components/tables/stats-cards"
 import { TeamLogo } from "@/components/ui/team-logo"
 
 export default function ClassificacaoPage() {
+  const liga = useLeague()
+
   const [players, setPlayers] =
     useState<any[]>([])
 
@@ -42,12 +45,12 @@ export default function ClassificacaoPage() {
   useEffect(() => {
     async function loadData() {
       const playersData = await loadCSV(
-        "/data/jogadores.csv"
+        `/data/${liga}/jogadores.csv`
       )
 
       const placementData =
         await loadCSV(
-          "/data/colocacoes.csv"
+          `/data/${liga}/colocacoes.csv`
         )
 
       setPlayers(playersData)
@@ -56,7 +59,7 @@ export default function ClassificacaoPage() {
     }
 
     loadData()
-  }, [])
+  }, [liga])
 
   const availableMonths = useMemo(() => {
     return getAvailableMonths(players)
@@ -83,7 +86,8 @@ export default function ClassificacaoPage() {
       placements,
       selectedMonth,
       selectedDay,
-      filter
+      filter,
+      liga
     )
   }, [
     players,
@@ -91,6 +95,7 @@ export default function ClassificacaoPage() {
     selectedMonth,
     selectedDay,
     filter,
+    liga,
   ])
 
   return (
@@ -289,7 +294,7 @@ export default function ClassificacaoPage() {
                     <td className="px-4">
 
                       <Link
-                        href={`/times/${encodeURIComponent(team.team)}`}
+                        href={`/${liga}/times/${encodeURIComponent(team.team)}`}
                         className="flex items-center gap-4 font-bold hover:text-red-500 transition"
                       >
 

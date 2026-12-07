@@ -9,10 +9,13 @@ import {
 } from "react"
 
 import { loadCSV } from "@/lib/csv"
+import { useLeague } from "@/lib/use-league"
 
 import { getPlayerBadges } from "@/lib/badges"
 
 export default function PlayersPageClient() {
+  const liga = useLeague()
+
 
   const [players, setPlayers] =
     useState<any[]>([])
@@ -32,7 +35,7 @@ export default function PlayersPageClient() {
     async function loadData() {
 
       const data = await loadCSV(
-        "/data/jogadores.csv"
+        `/data/${liga}/jogadores.csv`
       )
 
       setPlayers(data)
@@ -40,7 +43,7 @@ export default function PlayersPageClient() {
 
     loadData()
 
-  }, [])
+  }, [liga])
 
   // MESES
   const availableMonths =
@@ -411,7 +414,7 @@ export default function PlayersPageClient() {
                       <div className="flex items-center gap-3">
 
                         <Link
-                          href={`/jogadores/${encodeURIComponent(player.Jogador)}`}
+                          href={`/${liga}/jogadores/${encodeURIComponent(player.Jogador)}`}
                           className="hover:text-red-500 transition"
                         >
                           {

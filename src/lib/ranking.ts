@@ -1,7 +1,7 @@
-import { placementPoints } from "./points"
+import { placementPoints, type LeagueId } from "./points"
 
 export function calculateTeamRanking(
-players: any[], placements: any[], selectedMonth: string, selectedDay: string, filter: string) {
+players: any[], placements: any[], selectedMonth: string, selectedDay: string, filter: string, league: LeagueId) {
   const filteredPlayers = players.filter(
     (player) => String(player.Mes) === String(selectedMonth) && String(player.Dia) === String(selectedDay)
   )
@@ -46,13 +46,13 @@ players: any[], placements: any[], selectedMonth: string, selectedDay: string, f
     if (!current) return
 
     current.q1Placement =
-      placementPoints[placement.Q1_Pos] || 0
+      placementPoints(league, placement.Q1_Pos)
 
     current.q2Placement =
-      placementPoints[placement.Q2_Pos] || 0
+      placementPoints(league, placement.Q2_Pos)
 
     current.q3Placement =
-      placementPoints[placement.Q3_Pos] || 0
+      placementPoints(league, placement.Q3_Pos)
   })
 
   const teams = Array.from(teamsMap.values())
