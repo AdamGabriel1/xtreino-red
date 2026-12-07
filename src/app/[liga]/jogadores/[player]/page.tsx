@@ -1,5 +1,11 @@
 import PlayerPageClient from "./player-page-client"
 
+import { csvColumnValues } from "@/lib/static-params"
+
+export async function generateStaticParams({ params }: { params: { liga: string } }) {
+  return csvColumnValues(params.liga, ["jogadores.csv"], "Jogador").map((player) => ({ player }))
+}
+
 interface Props {
   params: Promise<{
     player: string

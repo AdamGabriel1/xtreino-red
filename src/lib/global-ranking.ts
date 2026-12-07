@@ -1,8 +1,9 @@
-import { placementPoints } from "./points"
+import { placementPoints, type LeagueId } from "./points"
 
 export function calculateGlobalRanking(
   players: any[],
-  placements: any[]
+  placements: any[],
+  league: LeagueId
 ) {
   const teamsMap = new Map()
 
@@ -57,15 +58,9 @@ export function calculateGlobalRanking(
     const current = teamsMap.get(team)
 
     current.placement +=
-      (placementPoints[
-        Number(placement.Q1_Pos)
-      ] || 0) +
-      (placementPoints[
-        Number(placement.Q2_Pos)
-      ] || 0) +
-      (placementPoints[
-        Number(placement.Q3_Pos)
-      ] || 0)
+      placementPoints(league, Number(placement.Q1_Pos)) +
+      placementPoints(league, Number(placement.Q2_Pos)) +
+      placementPoints(league, Number(placement.Q3_Pos))
 
     current.matches += 1
   })

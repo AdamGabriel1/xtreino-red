@@ -41,7 +41,7 @@ export function Hero() {
           </Link>
 
           <Link
-            href="/classificacao"
+            href="/devils/classificacao"
             className="border border-zinc-700 hover:border-red-700 transition px-8 py-4 rounded-xl font-bold text-lg w-full sm:w-auto"
           >
             VER CLASSIFICAÇÃO

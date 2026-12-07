@@ -9,12 +9,15 @@ import {
 } from "react"
 
 import { loadCSV } from "@/lib/csv"
+import { useLeague } from "@/lib/use-league"
 
 import { calculateGlobalRanking } from "@/lib/global-ranking"
 
 import { TeamLogo } from "@/components/ui/team-logo"
 
 export default function RankingGeralPage() {
+  const liga = useLeague()
+
   const [players, setPlayers] =
     useState<any[]>([])
 
@@ -30,12 +33,12 @@ export default function RankingGeralPage() {
   useEffect(() => {
     async function loadData() {
       const playersData = await loadCSV(
-        "/data/jogadores.csv"
+        `/data/${liga}/jogadores.csv`
       )
 
       const placementsData =
         await loadCSV(
-          "/data/colocacoes.csv"
+          `/data/${liga}/colocacoes.csv`
         )
 
       setPlayers(playersData)
@@ -44,7 +47,7 @@ export default function RankingGeralPage() {
     }
 
     loadData()
-  }, [])
+  }, [liga])
 
   // MESES DISPONÍVEIS
   const availableMonths =
@@ -141,11 +144,13 @@ export default function RankingGeralPage() {
   const ranking = useMemo(() => {
     return calculateGlobalRanking(
       filteredPlayers,
-      filteredPlacements
+      filteredPlacements,
+      liga
     )
   }, [
     filteredPlayers,
     filteredPlacements,
+    liga,
   ])
 
   return (
@@ -285,7 +290,7 @@ export default function RankingGeralPage() {
                     <td>
 
                       <Link
-                        href={`/times/${encodeURIComponent(team.team)}`}
+                        href={`/${liga}/times/${encodeURIComponent(team.team)}`}
                         className="flex items-center gap-4 font-bold hover:text-red-500 transition"
                       >
 

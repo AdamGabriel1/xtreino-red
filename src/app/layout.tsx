@@ -4,7 +4,7 @@ import "./globals.css"
 import { Navbar } from "@/components/layout/navbar"
 
 export const metadata: Metadata = {
-  title: "DEVILS MOBILE LEAGUE",
+  title: "Central de Xtreinos",
   description: "XTREINOS MOBILE",
 }
 
