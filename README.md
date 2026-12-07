@@ -7,13 +7,15 @@ Site de acompanhamento do xtreino: classificação, ranking geral, times, jogado
 | Rota | Conteúdo |
 |---|---|
 | `/` | Página inicial |
-| `/classificacao` | Tabela de classificação |
-| `/ranking-geral` | Ranking geral de jogadores |
-| `/times` e `/times/[team]` | Lista de times e detalhes de cada um |
-| `/jogadores` e `/jogadores/[player]` | Lista de jogadores e estatísticas individuais |
-| `/inscricoes` | Inscrições na liga |
+| `/[liga]/classificacao` | Tabela de classificação |
+| `/[liga]/ranking-geral` | Ranking geral de jogadores |
+| `/[liga]/times/[team]` | Lista de times e detalhes de cada um |
+| `/[liga]/jogadores` e `/[liga]/jogadores/[player]` | Lista de jogadores e estatísticas individuais |
+| `/inscricoes` | Lista de inscrições da Devils (salva no navegador) |
 
-Os dados ficam em CSV, em `public/data/`:
+`[liga]` é `devils` (Devils Mobile League) ou `ugd` (Underground).
+
+Os dados ficam em CSV, em `public/data/<liga>/`:
 
 - `jogadores.csv`: kills de cada jogador nas rodadas Q1, Q2 e Q3, por time e data
 - `colocacoes.csv`: posição de cada time nas rodadas Q1, Q2 e Q3, por data
@@ -50,5 +52,5 @@ src/
 ├── components/     # home, layout, tables, ui
 ├── lib/            # regras de negócio: ranking, pontos, MVP, estatísticas
 └── types/          # tipos de jogador e classificação
-public/data/        # CSVs com os dados da liga
+public/data/<liga>/ # CSVs com os dados de cada liga
 ```
