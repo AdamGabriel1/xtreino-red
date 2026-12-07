@@ -17,15 +17,15 @@ export function TopThree({
             rounded-3xl p-8 border relative overflow-hidden
             ${
               index === 0
-                ? "bg-yellow-500/10 border-yellow-500"
+                ? "bg-yellow-500/10 border-yellow-500/30"
                 : index === 1
-                ? "bg-zinc-400/10 border-zinc-400"
-                : "bg-orange-700/10 border-orange-700"
+                ? "bg-zinc-400/10 border-zinc-400/30"
+                : "bg-orange-700/10 border-orange-700/40"
             }
           `}
         >
 
-          <div className="absolute top-0 right-0 text-8xl font-black opacity-10">
+          <div className="absolute top-0 right-0 text-8xl font-semibold tracking-tight opacity-10">
             #{index + 1}
           </div>
 
@@ -37,7 +37,7 @@ export function TopThree({
               {index === 2 && "🥉"}
             </div>
 
-            <h2 className="text-3xl font-black">
+            <h2 className="text-3xl font-semibold tracking-tight">
               {team.team}
             </h2>
 
@@ -65,12 +65,12 @@ export function TopThree({
 
             </div>
 
-            <div className="mt-8 text-5xl font-black text-red-500">
+            <div className="mt-8 text-5xl font-semibold tracking-tight text-red-500">
               {team.totalPoints}
             </div>
 
             <p className="text-zinc-400">
-              PONTOS
+              Pontos
             </p>
 
           </div>

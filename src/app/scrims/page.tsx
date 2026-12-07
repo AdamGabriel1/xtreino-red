@@ -16,14 +16,14 @@ export default function ScrimsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
-      <h1 className="text-4xl font-black">SCRIMS</h1>
+      <h1 className="text-4xl font-semibold tracking-tight">Scrims</h1>
       <p className="text-zinc-400 mt-2">Confrontos 4v4 do Underground.</p>
 
       <div className="flex flex-col gap-10 mt-10">
         {sorted.map((scrim) => (
           <section key={`${scrim.date}-${scrim.name}`} className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
             <p className="text-zinc-500 text-sm">{formatDate(scrim.date)}</p>
-            <h2 className="text-2xl font-black mt-1">{scrim.name}</h2>
+            <h2 className="text-2xl font-semibold tracking-tight mt-1">{scrim.name}</h2>
             <p className="text-red-500 font-bold mt-2">{scrim.result}</p>
 
             <div className="flex flex-wrap gap-2 mt-4 text-sm">

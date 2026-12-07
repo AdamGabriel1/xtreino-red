@@ -6,8 +6,8 @@ export function Schedules() {
 
       <div className="max-w-7xl mx-auto px-4">
 
-        <h2 className="text-3xl md:text-4xl font-black mb-10">
-          HORÁRIOS POR REGIÃO
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-10">
+          Horários por região
         </h2>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -15,7 +15,7 @@ export function Schedules() {
           {schedules.map((item) => (
             <div
               key={item.country}
-              className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 hover:border-red-700 transition"
+              className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-zinc-600 transition-colors"
             >
               <div className="text-4xl">
                 {item.flag}
@@ -25,7 +25,7 @@ export function Schedules() {
                 {item.country}
               </h3>
 
-              <p className="text-red-500 font-black text-xl mt-2">
+              <p className="text-red-500 font-semibold tracking-tight text-xl mt-2">
                 {item.time}
               </p>
             </div>

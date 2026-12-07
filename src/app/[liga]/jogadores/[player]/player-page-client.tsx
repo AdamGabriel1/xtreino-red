@@ -161,18 +161,18 @@ export default function PlayerPageClient({
       </Link>
 
       {/* HEADER */}
-      <div className="bg-gradient-to-br from-red-950/20 to-black border border-zinc-800 rounded-3xl p-10 mb-10">
+      <div className="bg-zinc-900 rounded-3xl p-10 mb-10">
 
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
 
           {/* INFO */}
           <div>
 
-            <div className="inline-flex bg-red-600 px-4 py-2 rounded-xl font-bold mb-6">
-              JOGADOR
+            <div className="inline-flex bg-red-600 px-4 py-2 rounded-full text-sm font-bold mb-6">
+              Jogador
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-black break-words">
+            <h1 className="text-5xl md:text-6xl font-semibold tracking-tight break-words">
               {playerName}
             </h1>
 
@@ -205,49 +205,49 @@ export default function PlayerPageClient({
 
             <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
 
-              <div className="text-4xl font-black text-red-500">
+              <div className="text-4xl font-semibold tracking-tight text-red-500">
                 {
                   stats.totalKills
                 }
               </div>
 
               <p className="text-zinc-400 mt-2 text-sm">
-                TOTAL KILLS
+                Total kills
               </p>
 
             </div>
 
             <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
 
-              <div className="text-4xl font-black text-red-500">
+              <div className="text-4xl font-semibold tracking-tight text-red-500">
                 {
                   stats.averageKills
                 }
               </div>
 
               <p className="text-zinc-400 mt-2 text-sm">
-                MÉDIA
+                Média
               </p>
 
             </div>
 
             <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
 
-              <div className="text-4xl font-black text-red-500">
+              <div className="text-4xl font-semibold tracking-tight text-red-500">
                 {
                   stats.bestMatch
                 }
               </div>
 
               <p className="text-zinc-400 mt-2 text-sm">
-                RECORD
+                Record
               </p>
 
             </div>
 
             <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
 
-              <div className="text-4xl font-black text-red-500">
+              <div className="text-4xl font-semibold tracking-tight text-red-500">
                 {
                   stats.mvpCount
                 }
@@ -334,7 +334,7 @@ export default function PlayerPageClient({
             Kills na Q1
           </p>
 
-          <h2 className="text-5xl font-black mt-4">
+          <h2 className="text-5xl font-semibold tracking-tight mt-4">
             {stats.totalQ1}
           </h2>
 
@@ -346,7 +346,7 @@ export default function PlayerPageClient({
             Kills na Q2
           </p>
 
-          <h2 className="text-5xl font-black mt-4">
+          <h2 className="text-5xl font-semibold tracking-tight mt-4">
             {stats.totalQ2}
           </h2>
 
@@ -358,7 +358,7 @@ export default function PlayerPageClient({
             Kills na Q3
           </p>
 
-          <h2 className="text-5xl font-black mt-4">
+          <h2 className="text-5xl font-semibold tracking-tight mt-4">
             {stats.totalQ3}
           </h2>
 
@@ -371,8 +371,8 @@ export default function PlayerPageClient({
 
         <div className="p-6 border-b border-zinc-800">
 
-          <h2 className="text-2xl font-black">
-            HISTÓRICO
+          <h2 className="text-2xl font-semibold tracking-tight">
+            Histórico
           </h2>
 
         </div>
@@ -386,11 +386,11 @@ export default function PlayerPageClient({
               <tr className="border-b border-zinc-800">
 
                 <th className="text-left py-5 px-6">
-                  DATA
+                  Data
                 </th>
 
                 <th className="text-left">
-                  TIME
+                  Time
                 </th>
 
                 <th className="text-center">
@@ -406,7 +406,7 @@ export default function PlayerPageClient({
                 </th>
 
                 <th className="text-center">
-                  TOTAL
+                  Total
                 </th>
 
               </tr>
@@ -446,7 +446,7 @@ export default function PlayerPageClient({
                       {match.q3}
                     </td>
 
-                    <td className="text-center text-red-500 font-black">
+                    <td className="text-center text-red-500 font-semibold tracking-tight">
                       {
                         match.totalKills
                       }

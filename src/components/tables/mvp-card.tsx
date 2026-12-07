@@ -8,17 +8,17 @@ export function MVPCard({
   if (!mvp) return null
 
   return (
-    <div className="bg-gradient-to-br from-red-950/30 to-black border border-red-900 rounded-3xl p-8 mb-10">
+    <div className="bg-zinc-900 rounded-3xl p-8 mb-10">
 
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
 
         <div>
 
-          <div className="inline-flex bg-red-600 px-4 py-2 rounded-xl font-bold mb-4">
+          <div className="inline-flex bg-red-600 px-4 py-2 rounded-full text-sm font-bold mb-4">
             MVP
           </div>
 
-          <h2 className="text-5xl font-black">
+          <h2 className="text-5xl font-semibold tracking-tight">
             {mvp.Jogador}
           </h2>
 
@@ -30,12 +30,12 @@ export function MVPCard({
 
         <div className="text-center">
 
-          <div className="text-7xl font-black text-red-500">
+          <div className="text-7xl font-semibold tracking-tight text-red-500">
             {mvp.totalKills}
           </div>
 
           <p className="text-zinc-400">
-            KILLS
+            Kills
           </p>
 
         </div>

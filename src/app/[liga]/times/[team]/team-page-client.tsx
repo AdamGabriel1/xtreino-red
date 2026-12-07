@@ -188,7 +188,7 @@ export default function TeamPageClient({
       </Link>
 
       {/* HEADER */}
-      <div className="bg-gradient-to-br from-red-950/20 to-black border border-zinc-800 rounded-3xl p-10 mb-10">
+      <div className="bg-zinc-900 rounded-3xl p-10 mb-10">
 
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
 
@@ -201,11 +201,11 @@ export default function TeamPageClient({
 
             <div>
 
-              <div className="inline-flex bg-red-600 px-4 py-2 rounded-xl font-bold mb-6">
-                EQUIPE
+              <div className="inline-flex bg-red-600 px-4 py-2 rounded-full text-sm font-bold mb-6">
+                Equipe
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-black break-words">
+              <h1 className="text-5xl md:text-6xl font-semibold tracking-tight break-words">
                 {teamName}
               </h1>
 
@@ -223,28 +223,28 @@ export default function TeamPageClient({
 
             <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
 
-              <div className="text-4xl font-black text-red-500">
+              <div className="text-4xl font-semibold tracking-tight text-red-500">
                 {
                   stats.totalKills
                 }
               </div>
 
               <p className="text-zinc-400 mt-2 text-sm">
-                KILLS
+                Kills
               </p>
 
             </div>
 
             <div className="bg-black/40 border border-zinc-800 rounded-2xl p-5 text-center">
 
-              <div className="text-4xl font-black text-red-500">
+              <div className="text-4xl font-semibold tracking-tight text-red-500">
                 {
                   stats.average
                 }
               </div>
 
               <p className="text-zinc-400 mt-2 text-sm">
-                MÉDIA
+                Média
               </p>
 
             </div>
@@ -327,7 +327,7 @@ export default function TeamPageClient({
               <tr className="border-b border-zinc-800">
 
                 <th className="text-left py-5 px-6">
-                  JOGADOR
+                  Jogador
                 </th>
 
                 <th className="text-center">
@@ -343,7 +343,7 @@ export default function TeamPageClient({
                 </th>
 
                 <th className="text-center">
-                  TOTAL
+                  Total
                 </th>
 
               </tr>
@@ -411,7 +411,7 @@ export default function TeamPageClient({
                         }
                       </td>
 
-                      <td className="text-center text-red-500 font-black">
+                      <td className="text-center text-red-500 font-semibold tracking-tight">
                         {total}
                       </td>
 

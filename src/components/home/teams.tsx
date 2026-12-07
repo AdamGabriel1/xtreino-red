@@ -7,8 +7,8 @@ export function TeamsSection() {
       <div className="max-w-7xl mx-auto px-4">
 
         <div className="flex items-center justify-between mb-10">
-          <h2 className="text-3xl md:text-4xl font-black">
-            EQUIPES CONFIRMADAS
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
+            Equipes confirmadas
           </h2>
 
           <div className="bg-red-600 text-white px-4 py-2 rounded-xl font-bold">
@@ -28,7 +28,7 @@ export function TeamsSection() {
               >
                 <div className="flex items-center gap-4">
 
-                  <div className="bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center font-black">
+                  <div className="bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center font-semibold tracking-tight">
                     {String(index + 1).padStart(2, "0")}
                   </div>
 

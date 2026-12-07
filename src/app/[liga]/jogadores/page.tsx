@@ -246,8 +246,8 @@ export default function PlayersPageClient() {
 
         <div>
 
-          <h1 className="text-5xl font-black">
-            JOGADORES
+          <h1 className="text-5xl font-semibold tracking-tight">
+            Jogadores
           </h1>
 
           <p className="text-zinc-400 mt-3">
@@ -327,7 +327,7 @@ export default function PlayersPageClient() {
           >
 
             <option value="TOTAL">
-              TOTAL
+              Total
             </option>
 
             <option value="Q1">
@@ -364,11 +364,11 @@ export default function PlayersPageClient() {
                 </th>
 
                 <th className="text-left">
-                  JOGADOR
+                  Jogador
                 </th>
 
                 <th className="text-left">
-                  TIME
+                  Time
                 </th>
 
                 <th className="text-center">
@@ -384,7 +384,7 @@ export default function PlayersPageClient() {
                 </th>
 
                 <th className="text-center">
-                  TOTAL
+                  Total
                 </th>
 
               </tr>
@@ -405,7 +405,7 @@ export default function PlayersPageClient() {
                     className="border-b border-zinc-800 hover:bg-zinc-800/30 transition"
                   >
 
-                    <td className="py-5 px-6 text-red-500 font-black">
+                    <td className="py-5 px-6 text-red-500 font-semibold tracking-tight">
                       #{index + 1}
                     </td>
 
@@ -464,7 +464,7 @@ export default function PlayersPageClient() {
                       {player.q3}
                     </td>
 
-                    <td className="text-center text-red-500 font-black">
+                    <td className="text-center text-red-500 font-semibold tracking-tight">
                       {player.total}
                     </td>
 

@@ -4,10 +4,10 @@ export function Socials() {
 
       <div className="max-w-7xl mx-auto px-4">
 
-        <div className="bg-gradient-to-br from-red-950/30 to-black border border-red-900 rounded-3xl p-10 text-center">
+        <div className="bg-zinc-900 rounded-3xl p-10 text-center">
 
-          <h2 className="text-4xl font-black">
-            ENTRE NA COMUNIDADE
+          <h2 className="text-4xl font-semibold tracking-tight">
+            Entre na comunidade
           </h2>
 
           <p className="text-zinc-400 mt-4 max-w-2xl mx-auto">
@@ -21,7 +21,7 @@ export function Socials() {
               target="_blank"
               className="bg-green-600 hover:bg-green-700 transition px-8 py-4 rounded-2xl font-bold w-full md:w-auto"
             >
-              ENTRAR NO WHATSAPP
+              Entrar no WhatsApp
             </a>
 
             <a
@@ -29,7 +29,7 @@ export function Socials() {
               target="_blank"
               className="bg-indigo-600 hover:bg-indigo-700 transition px-8 py-4 rounded-2xl font-bold w-full md:w-auto"
             >
-              ENTRAR NO DISCORD
+              Entrar no Discord
             </a>
 
           </div>

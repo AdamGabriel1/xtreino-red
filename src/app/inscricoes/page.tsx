@@ -64,8 +64,8 @@ export default function InscricoesPage() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
 
         <div>
-          <h1 className="text-4xl font-black">
-            INSCRIÇÕES
+          <h1 className="text-4xl font-semibold tracking-tight">
+            Inscrições
           </h1>
 
           <p className="text-zinc-400 mt-2">
@@ -73,7 +73,7 @@ export default function InscricoesPage() {
           </p>
         </div>
 
-        <div className="bg-red-600 px-6 py-3 rounded-2xl font-black text-xl">
+        <div className="bg-red-600 px-6 py-3 rounded-2xl font-semibold tracking-tight text-xl">
           {teams.length}/15
         </div>
 
@@ -85,8 +85,8 @@ export default function InscricoesPage() {
 
           <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
 
-            <h2 className="text-2xl font-black mb-6">
-              ADICIONAR EQUIPE
+            <h2 className="text-2xl font-semibold tracking-tight mb-6">
+              Adicionar equipe
             </h2>
 
             <div className="space-y-4">
@@ -101,9 +101,9 @@ export default function InscricoesPage() {
 
               <button
                 onClick={addTeam}
-                className="w-full bg-red-600 hover:bg-red-700 transition rounded-2xl py-4 font-black"
+                className="w-full bg-red-600 hover:bg-red-700 transition rounded-full py-4 font-semibold tracking-tight"
               >
-                ADICIONAR EQUIPE
+                Adicionar equipe
               </button>
 
             </div>
@@ -114,8 +114,8 @@ export default function InscricoesPage() {
 
             <div className="flex items-center justify-between mb-6">
 
-              <h2 className="text-2xl font-black">
-                EQUIPES
+              <h2 className="text-2xl font-semibold tracking-tight">
+                Equipes
               </h2>
 
               <span className="text-zinc-400">
@@ -136,7 +136,7 @@ export default function InscricoesPage() {
                   >
                     <div className="flex items-center gap-4">
 
-                      <div className="bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center font-black">
+                      <div className="bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center font-semibold tracking-tight">
                         {String(index + 1).padStart(2, "0")}
                       </div>
 
@@ -177,15 +177,15 @@ export default function InscricoesPage() {
 
             <div className="flex items-center justify-between mb-6">
 
-              <h2 className="text-2xl font-black">
-                PREVIEW
+              <h2 className="text-2xl font-semibold tracking-tight">
+                Preview
               </h2>
 
               <button
                 onClick={copyMessage}
-                className="bg-red-600 hover:bg-red-700 transition px-5 py-3 rounded-xl font-bold"
+                className="bg-red-600 hover:bg-red-700 transition px-5 py-3 rounded-full font-bold"
               >
-                COPIAR
+                Copiar
               </button>
 
             </div>

@@ -54,7 +54,7 @@ export function TeamsTable({ teams }: Props) {
               className="border-b border-zinc-900"
             >
 
-              <td className="py-5 font-black">
+              <td className="py-5 font-semibold tracking-tight">
                 {index + 1}
               </td>
 
@@ -82,7 +82,7 @@ export function TeamsTable({ teams }: Props) {
                 {team.placementPoints}
               </td>
 
-              <td className="text-center font-black text-xl">
+              <td className="text-center font-semibold tracking-tight text-xl">
                 {team.totalPoints}
               </td>
 

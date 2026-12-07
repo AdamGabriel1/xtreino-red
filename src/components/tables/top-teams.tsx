@@ -11,7 +11,7 @@ export function TopTeams({ teams }: Props) {
       {top3.map((team, index) => (
         <div
           key={team.team}
-          className="bg-gradient-to-br from-red-950/30 to-black border border-red-900 rounded-3xl p-8"
+          className="bg-zinc-900 rounded-3xl p-8"
         >
           <div className="text-5xl mb-4">
             {index === 0 && "🥇"}
@@ -19,7 +19,7 @@ export function TopTeams({ teams }: Props) {
             {index === 2 && "🥉"}
           </div>
 
-          <h2 className="text-3xl font-black">
+          <h2 className="text-3xl font-semibold tracking-tight">
             {team.team}
           </h2>
 

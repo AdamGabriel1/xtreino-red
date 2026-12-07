@@ -161,8 +161,8 @@ export default function RankingGeralPage() {
 
         <div>
 
-          <h1 className="text-5xl font-black">
-            RANKING GERAL
+          <h1 className="text-5xl font-semibold tracking-tight">
+            Ranking geral
           </h1>
 
           <p className="text-zinc-400 mt-3">
@@ -248,23 +248,23 @@ export default function RankingGeralPage() {
                 </th>
 
                 <th className="text-left">
-                  TIME
+                  Time
                 </th>
 
                 <th className="text-center">
-                  KILLS
+                  Kills
                 </th>
 
                 <th className="text-center">
-                  POSIÇÃO
+                  Posição
                 </th>
 
                 <th className="text-center">
-                  TOTAL
+                  Total
                 </th>
 
                 <th className="text-center">
-                  MÉDIA
+                  Média
                 </th>
 
               </tr>
@@ -283,7 +283,7 @@ export default function RankingGeralPage() {
                     className="border-b border-zinc-800 hover:bg-zinc-800/30 transition"
                   >
 
-                    <td className="py-5 px-6 text-red-500 font-black">
+                    <td className="py-5 px-6 text-red-500 font-semibold tracking-tight">
                       #{index + 1}
                     </td>
 
@@ -314,7 +314,7 @@ export default function RankingGeralPage() {
                       }
                     </td>
 
-                    <td className="text-center text-red-500 font-black text-xl">
+                    <td className="text-center text-red-500 font-semibold tracking-tight text-xl">
                       {team.total}
                     </td>
 

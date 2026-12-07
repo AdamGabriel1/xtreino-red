@@ -22,7 +22,7 @@ export function StatsCards({
           Total de Kills
         </p>
 
-        <h2 className="text-4xl font-black mt-4">
+        <h2 className="text-4xl font-semibold tracking-tight mt-4">
           {totalKills}
         </h2>
       </div>
@@ -32,7 +32,7 @@ export function StatsCards({
           Equipes
         </p>
 
-        <h2 className="text-4xl font-black mt-4">
+        <h2 className="text-4xl font-semibold tracking-tight mt-4">
           {totalTeams}
         </h2>
       </div>
@@ -42,7 +42,7 @@ export function StatsCards({
           Líder
         </p>
 
-        <h2 className="text-2xl font-black mt-4">
+        <h2 className="text-2xl font-semibold tracking-tight mt-4">
           {bestTeam?.team || "-"}
         </h2>
       </div>
@@ -52,7 +52,7 @@ export function StatsCards({
           Melhor Pontuação
         </p>
 
-        <h2 className="text-4xl font-black mt-4 text-red-500">
+        <h2 className="text-4xl font-semibold tracking-tight mt-4 text-red-500">
           {bestTeam?.totalPoints || 0}
         </h2>
       </div>

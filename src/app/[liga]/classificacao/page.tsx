@@ -105,8 +105,8 @@ export default function ClassificacaoPage() {
 
         <div>
 
-          <h1 className="text-4xl font-black">
-            CLASSIFICAÇÃO
+          <h1 className="text-4xl font-semibold tracking-tight">
+            Classificação
           </h1>
 
           <p className="text-zinc-400 mt-2">
@@ -210,7 +210,7 @@ export default function ClassificacaoPage() {
                 </th>
 
                 <th className="px-4">
-                  TIME
+                  Time
                 </th>
 
                 <th className="px-4">
@@ -226,15 +226,15 @@ export default function ClassificacaoPage() {
                 </th>
 
                 <th className="px-4">
-                  KILLS
+                  Kills
                 </th>
 
                 <th className="px-4">
-                  POSIÇÃO
+                  Posição
                 </th>
 
                 <th className="px-4">
-                  TOTAL
+                  Total
                 </th>
 
               </tr>
@@ -275,7 +275,7 @@ export default function ClassificacaoPage() {
                   `}
                   >
 
-                    <td className="py-5 px-4 font-black text-red-500">
+                    <td className="py-5 px-4 font-semibold tracking-tight text-red-500">
 
                       {index === 0 &&
                         "👑"}
@@ -334,7 +334,7 @@ export default function ClassificacaoPage() {
                       }
                     </td>
 
-                    <td className="px-4 text-red-500 font-black text-xl">
+                    <td className="px-4 text-red-500 font-semibold tracking-tight text-xl">
                       {
                         team.totalPoints
                       }
