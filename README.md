@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> Este projeto foi arquivado. Ele continua na [Central de Xtreinos](https://adamgabriel1.github.io/central-xtreinos/) ([código](https://github.com/AdamGabriel1/central-xtreinos)).
+
 # 🏆 Xtreino Red
 
 Site de acompanhamento do xtreino: classificação, ranking geral, times, jogadores e inscrições.
